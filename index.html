@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학습 자료 및 링크 모음</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e5e9f2 100%);
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 36px 16px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 440px; /* 모바일 스캔 시 가장 보기 좋은 폭 */
+    }
+
+    /* 상단 프로필/헤더 영역 */
+    .profile {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      background: #2563eb;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.2);
+    }
+
+    .profile h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .profile p {
+      font-size: 0.92rem;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    /* 링크 카드 목록 */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+      border-color: #bfdbfe;
+    }
+
+    .link-card:active {
+      transform: scale(0.98);
+    }
+
+    .link-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .link-text h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .link-text span {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .arrow {
+      color: #9ca3af;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    /* 하단 공유/QR 버튼 영역 */
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-copy {
+      background-color: #1f2937;
+      color: #ffffff;
+    }
+
+    .btn-qr {
+      background-color: #ffffff;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* QR 모달 창 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: #ffffff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .modal h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .modal img {
+      width: 180px;
+      height: 180px;
+      margin-bottom: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .modal p {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-bottom: 16px;
+      word-break: break-all;
+    }
+
+    .close-btn {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrapper">
+    <!-- 1. 상단 제목 및 설명 (자유롭게 수정하세요) -->
+    <header class="profile">
+      <div class="avatar">📚</div>
+      <h1>프로젝트 자료실</h1>
+      <p>아래 카드를 눌러 필요한 학습 자료와<br>실습 페이지로 바로 이동하세요.</p>
+    </header>
+
+    <!-- 2. 링크 목록 (href에 실제 URL을 넣으세요) -->
+    <section class="link-list">
+      <a class="link-card" href="https://example.com" target="_blank" rel="noopener">
+        <div class="link-info">
+          <div class="icon-box">💻</div>
+          <div class="link-text">
+            <h2>실습 웹앱 바로가기</h2>
+            <span>인터랙티브 학습 도구 열기</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" href="https://example.com" target="_blank" rel="noopener">
+        <div class="link-info">
+          <div class="icon-box">📄</div>
+          <div class="link-text">
+            <h2>수업용 활동지 (PDF)</h2>
+            <span>인쇄 및 다운로드 가능한 자료</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" href="https://example.com" target="_blank" rel="noopener">
+        <div class="link-info">
+          <div class="icon-box">🎬</div>
+          <div class="link-text">
+            <h2>참고 영상 모음</h2>
+            <span>개념 이해를 돕는 해설 영상</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" href="https://example.com" target="_blank" rel="noopener">
+        <div class="link-info">
+          <div class="icon-box">📝</div>
+          <div class="link-text">
+            <h2>질문 및 의견 남기기</h2>
+            <span>온라인 설문 폼으로 이동</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </section>
+
+    <!-- 3. 하단 링크 복사 & QR 코드 띄우기 버튼 -->
+    <div class="actions">
+      <button class="action-btn btn-copy" id="copyBtn">링크 복사</button>
+      <button class="action-btn btn-qr" id="qrBtn">QR 코드 보기</button>
+    </div>
+
+    <footer>
+      © 2026 My Project. Hosted on GitHub Pages.
+    </footer>
+  </main>
+
+  <!-- QR 코드 팝업 창 -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal">
+      <h3>QR 코드로 공유하기</h3>
+      <img id="qrImage" src="" alt="현재 페이지 QR 코드">
+      <p id="currentUrlText"></p>
+      <button class="close-btn" id="closeQrBtn">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const qrBtn = document.getElementById('qrBtn');
+    const qrModal = document.getElementById('qrModal');
+    const closeQrBtn = document.getElementById('closeQrBtn');
+    const qrImage = document.getElementById('qrImage');
+    const currentUrlText = document.getElementById('currentUrlText');
+
+    // 현재 페이지 URL 복사
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '복사 완료!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 1500);
+      });
+    });
+
+    // 현재 페이지 URL 기반 QR 코드 자동 생성 및 표시
+    qrBtn.addEventListener('click', () => {
+      const currentUrl = window.location.href;
+      currentUrlText.textContent = currentUrl;
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}`;
+      qrModal.style.display = 'flex';
+    });
+
+    // 모달 닫기
+    closeQrBtn.addEventListener('click', () => {
+      qrModal.style.display = 'none';
+    });
+
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) {
+        qrModal.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
